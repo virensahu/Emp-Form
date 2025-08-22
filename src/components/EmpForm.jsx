@@ -1,10 +1,10 @@
-import { useState } from "react";
+import React, { useState } from "react";
 
 const EmpForm = ({ onFormSubmit }) => {
   const [localData, setLocalData] = useState({
     EmpName: '',
     EmpCode: '',
-    Degination: '',
+    Designation: '',
     Address: ''
   });
 
@@ -19,7 +19,7 @@ const EmpForm = ({ onFormSubmit }) => {
     setLocalData({
       EmpName: '',
       EmpCode: '',
-      Degination: '',
+      Designation: '',
       Address: ''
     });
   };
@@ -29,10 +29,13 @@ const EmpForm = ({ onFormSubmit }) => {
       <h2>Employee Details Form</h2>
       {Object.keys(localData).map((key) => (
         <div key={key}>
-          <label>{key.charAt(0).toUpperCase() + key.slice(1)}:</label>
+          <label htmlFor={key}>
+            {key.charAt(0).toUpperCase() + key.slice(1)}:
+          </label>
           <input
-            type="text"
+            id={key}
             name={key}
+            type="text"
             value={localData[key]}
             onChange={handleChange}
             required
