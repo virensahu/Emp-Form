@@ -17,7 +17,7 @@ test('renders form inputs and submits data', () => {
   fireEvent.change(nameInput, { target: { value: 'John Doe' } });
   fireEvent.change(codeInput, { target: { value: 'E123' } });
   fireEvent.change(designationInput, { target: { value: 'Developer' } });
-  fireEvent.change(addressInput, { target: { value: '' } });
+  fireEvent.change(addressInput, { target: { value: 'Noida' } });
 
   fireEvent.click(submitButton);
 
